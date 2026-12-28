@@ -30,6 +30,20 @@ or performance on unseen scenarios.
 [Submitted code](code/line_b_market_maker.py) ·
 [47-version run index](docs/line_b_run_index.md)
 
+## Run six V47 checks offline
+
+Why would V47 accept an offer again after **another loss** against the same seller?
+Try the [worked example and six checks](verification/README.md) from the
+repository root with Python 3.9+ and the standard library.
+
+```sh
+python3 -IB verification/test_v47.py
+```
+
+The checks call the archived strategy on synthetic inputs. They cover
+pricing, collateral and order acceptance. The competition simulator and
+leaderboard are outside their scope.
+
 <a id="1-the-task"></a>
 <a id="1-market-structure"></a>
 
@@ -185,12 +199,12 @@ retain the full V1–V47 record. [Supplementary research](docs/supplementary_res
 is the entry point for the alternative prototype, local lab and corrected reruns.
 Historical filenames and experiment identifiers are retained for traceability.
 
-This is a **research archive, not a runnable package**. Bot extracts omit the
-organizer scaffold; lab and audit scripts import private competition builds.
-The files support inspection, but do not reproduce the platform evaluation out
-of the box. Official problem text, starter scaffolding and verbatim platform
-logs are excluded. See [code dependencies](code/NOTE.md) and
-[audit dependencies](audit/NOTE.md).
+The [offline checks](verification/README.md) and the separate
+[post-competition feedback example](docs/feedback_timing.md) are self-contained
+within this repository. The archived lab and audit scripts depend on private
+competition builds. The bot extracts omit the organizer scaffold. Official
+problem text, starter scaffolding and verbatim platform logs are excluded.
+See [code dependencies](code/NOTE.md) and [audit dependencies](audit/NOTE.md).
 
 <a id="16-ai-usage-note"></a>
 <a id="16-ai-disclosure"></a>
@@ -202,3 +216,7 @@ exploration, experiment design, analysis, testing and documentation. I directed
 the research process, decided which hypotheses and variants to test, reviewed
 the evidence, made the final retention and submission decisions, and take
 responsibility for the analysis and claims presented here.
+
+For the post-competition work, I chose to investigate adaptation to changing
+market conditions. AI assistants designed, implemented and tested the offline
+checks, reviewed the calculations and drafted the accompanying notes.
